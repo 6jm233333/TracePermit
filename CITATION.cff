@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use TracePermit, please cite the accompanying manuscript."
-title: "TracePermit: Context-Complete Release Control for LLM Assistance in Safety-Critical Engineering (Companion Benchmark)"
+title: "TracePermit: Recipient-Specific Information Release Decisions for AI-Assisted Aircraft-Engine Maintenance (Companion Benchmark)"
 type: dataset
 version: "1.0.0"
 date-released: "2026-08-20"
