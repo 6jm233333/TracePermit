@@ -5,7 +5,7 @@
   "repository_url": "https://github.com/6jm233333/TracePermit",
   "release_url": "https://github.com/6jm233333/TracePermit/releases/tag/v1.0.0",
   "archive_status": "github_release_published",
-  "companion_manuscript": "TracePermit: Context-Complete Release Control for LLM Assistance in Safety-Critical Engineering",
+  "companion_manuscript": "TracePermit: Recipient-Specific Information Release Decisions for AI-Assisted Aircraft-Engine Maintenance",
   "environment_manifest_path": "manifests/environment.json",
   "model_manifest_path": "manifests/model_revisions.json",
   "experiment_cell_manifest_path": "manifests/experiment_cells.json",
