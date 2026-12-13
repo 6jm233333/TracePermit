@@ -1,10 +1,23 @@
-# Manuscript and public-artifact alignment
+# Manuscript and Release Alignment
 
-This note maps the public TracePermit companion release to the manuscript
-**"TracePermit: Context-Complete Release Control for LLM Assistance in
-Safety-Critical Engineering."** It is intended to help reviewers distinguish
-claims that can be checked directly from the public release from claims that
-depend on bounded private construction or annotation records.
+This repository accompanies the manuscript:
+
+**TracePermit: Recipient-Specific Information Release Decisions for AI-Assisted Aircraft-Engine Maintenance**
+
+## Release information
+
+| Item | Details |
+|---|---|
+| Benchmark | TracePermit |
+| Release version | v1.0.0 |
+| Release date | 20 August 2026 |
+| Core cases | 600 |
+| Policy-labelled variants | 1,472 |
+| Total cases | 2,072 |
+
+The revised manuscript uses the original TracePermit v1.0.0 benchmark. The updated title reflects the study's focus on recipient-specific permissions, specialist review and information release in AI-assisted aircraft-engine maintenance.
+
+The public release provides the benchmark, policy definitions, controller predictions and evaluation scripts. Additional analyses and delivery replay experiments are documented in the manuscript and its supplementary materials.
 
 ## Publicly verifiable results
 
