@@ -1,7 +1,5 @@
 # TracePermit v1.0.0
 
-TracePermit is the companion research repository for **"TracePermit: Context-Complete Release Control for LLM Assistance in Safety-Critical Engineering."** It provides a de-identified contextual-release benchmark, frozen controller outcomes, the public study policy, and lightweight verification and re-aggregation code.
-
 ## Repository contents
 
 ```text
