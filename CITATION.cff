@@ -9,7 +9,7 @@ url: "https://github.com/6jm233333/TracePermit/releases/tag/v1.0.0"
 license: "CC-BY-SA-4.0"
 abstract: >-
   A de-identified contextual-release benchmark accompanying the manuscript
-  "TracePermit: Context-Complete Release Control for LLM Assistance in Safety-Critical Engineering", including frozen controller outcomes, a public study policy,
+  "TracePermit: Recipient-Specific Information Release Decisions for AI-Assisted Aircraft-Engine Maintenance", including frozen controller outcomes, a public study policy,
   and lightweight verification and result re-aggregation utilities.
 keywords:
   - contextual release control
