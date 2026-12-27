@@ -20,8 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ACTIONS = ("allow", "review", "block")
 EXPECTED_VERSION = "1.0.0"
 EXPECTED_MANUSCRIPT_TITLE = (
-    "TracePermit: Context-Complete Release Control for LLM Assistance in "
-    "Safety-Critical Engineering"
+    "TracePermit: LLMs can miss more mandatory reviews despite higher Macro-F1"
 )
 EXPECTED_ARTIFACT_TITLE = f"{EXPECTED_MANUSCRIPT_TITLE} (Companion Benchmark)"
 REQUIRED_PUBLIC_FILES = (
@@ -184,7 +183,7 @@ def main():
     zenodo = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
     if zenodo.get("title") != EXPECTED_ARTIFACT_TITLE:
         fail("Zenodo artifact title")
-    for relative in ("README.md", "CITATION.cff"):
+    for relative in ("README.md", "CITATION.cff", "docs/MANUSCRIPT_ALIGNMENT.md"):
         if EXPECTED_MANUSCRIPT_TITLE not in (ROOT / relative).read_text(encoding="utf-8"):
             fail(f"manuscript title: {relative}")
     if metadata.get("repository_url") != "https://github.com/6jm233333/TracePermit":
