@@ -15,11 +15,11 @@ This repository accompanies the manuscript:
 | Policy-labelled variants | 1,472 |
 | Total cases | 2,072 |
 
-The revised manuscript uses the original TracePermit v1.0.0 benchmark. The updated title reflects the study's focus on missed mandatory specialist reviews despite higher Macro-F1 across model updates.
+The manuscript studies missed mandatory specialist reviews despite higher Macro-F1 across model updates using the original TracePermit v1.0.0 benchmark.
 
 The public release provides the benchmark, policy definitions, controller predictions and evaluation scripts. Additional analyses and delivery replay experiments are documented in the manuscript and its supplementary materials.
 
-## Publicly verifiable results
+## Manuscript results and corresponding files
 
 | Manuscript component | Public files | Verification route |
 | --- | --- | --- |
@@ -41,26 +41,10 @@ python scripts/summarize_results.py
 python -m unittest discover -s tests -v
 ```
 
-## Bounded non-public evidence
+## Supporting study materials
 
-The released benchmark intentionally omits raw upstream rows, source filenames,
-native timestamps, original identifiers, trace-to-source mappings, individual
-rater records, written annotation rationales, private checkpoints, and the
-complete private training/inference runtime. Consequently, the public release
-does not independently verify raw-source-document independence, source-family
-allocation of every transformed trace, individual-rater decisions, or bitwise
-reproduction of private model execution.
+The manuscript and supplementary material report source-construction counts, expert qualifications, pre-adjudication reliability, and the experiment environment. The public benchmark provides adjudicated labels, policy-derived variants, and stored groups; it supports group-level evaluation and re-aggregation of the released predictions. Source-document independence, source-family assignment for individual variants, and individual-rater decisions require the original source and annotation records, which are unavailable in the release. Exact retraining also requires the original runtime and checkpoints. See `docs/DATA_CARD.md`, `docs/REPRODUCIBILITY.md`, and `docs/MODEL_ACCESS.md` for the available materials.
 
-The manuscript and supplementary material report source-construction counts,
-expert qualifications, the pre-adjudication reliability statistic, and the
-hardware/software environment as study records. These claims should be read
-together with the limitations in `docs/DATA_CARD.md`,
-`docs/REPRODUCIBILITY.md`, and `docs/MODEL_ACCESS.md`.
+## Release version
 
-## Frozen release boundary
-
-The GitHub tag `v1.0.0` is the frozen public data/code release point. Later
-documentation-only changes on the default branch do not change the benchmark,
-outcome files, policy, or reported numerical results. Submission manuscripts
-and journal-formatted PDFs are maintained separately from this public release
-tree so that the repository remains a compact verification artifact.
+The GitHub tag `v1.0.0` identifies the original benchmark, code, policy and outcome files. Documentation updates on the default branch retain those artifacts and numerical results. The manuscript and journal-formatted supplementary material are maintained separately.

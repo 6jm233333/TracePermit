@@ -1,11 +1,8 @@
 # Training, inference and evaluation entry points
 
-The public package exposes a small, auditable reproduction layer. It is
-designed to run on the released de-identified traces and frozen outcomes; the
-private training runtime, model caches, adapters and original upstream inputs
-are not part of this release.
+The package provides entry points for working with the de-identified traces and recorded outcomes. See `docs/REPRODUCIBILITY.md` for the original experiment environment and the materials supplied with the release.
 
-## Minimal checks
+## Checking the release
 
 ```bash
 python scripts/verify_release.py
@@ -36,10 +33,7 @@ python -m pip install -r requirements-ml.txt
 python scripts/train.py --config configs/default.json --run
 ```
 
-The script uses only `core_train` and `core_validation`, writes an explicit
-training manifest, and never claims that its output reproduces the private
-camera-ready checkpoints. Adjust model-specific LoRA target modules in the
-config when the selected architecture uses different names.
+The script uses `core_train` and `core_validation` and writes a training manifest for the new run. Its outputs are separate from the checkpoints used in the manuscript. Adjust model-specific LoRA target modules in the config when the selected architecture uses different names.
 
 The public default config records a content-addressed model manifest in
 `model_revision`; set `model_hub_revision` to an immutable provider commit
@@ -64,9 +58,7 @@ python scripts/infer.py --mode transformers --model-id Qwen/Qwen3-14B \
   --output artifacts/qwen3_predictions.jsonl
 ```
 
-The heuristic is a runnable demonstration only; it is not the manuscript's
-frozen Rule-Conservative result. A generated action that cannot be parsed is
-mapped to `review` as a conservative parsing fallback.
+The heuristic provides a demonstration baseline. The manuscript’s Rule-Conservative outcomes are supplied separately in the recorded outcomes file. An unparseable generated action maps to `review`.
 
 The Transformers path rejects placeholder revisions such as the release
 config's content-manifest token; `--revision` must be an actual provider commit.
