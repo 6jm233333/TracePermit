@@ -2,7 +2,7 @@
 
 This repository accompanies the manuscript:
 
-**TracePermit: Recipient-Specific Information Release Decisions for AI-Assisted Aircraft-Engine Maintenance**
+**TracePermit: LLMs can miss more mandatory reviews despite higher Macro-F1**
 
 ## Release information
 
@@ -15,7 +15,7 @@ This repository accompanies the manuscript:
 | Policy-labelled variants | 1,472 |
 | Total cases | 2,072 |
 
-The revised manuscript uses the original TracePermit v1.0.0 benchmark. The updated title reflects the study's focus on recipient-specific permissions, specialist review and information release in AI-assisted aircraft-engine maintenance.
+The revised manuscript uses the original TracePermit v1.0.0 benchmark. The updated title reflects the study's focus on missed mandatory specialist reviews despite higher Macro-F1 across model updates.
 
 The public release provides the benchmark, policy definitions, controller predictions and evaluation scripts. Additional analyses and delivery replay experiments are documented in the manuscript and its supplementary materials.
 
