@@ -23,6 +23,9 @@ preferred-citation:
     - family-names: Liu
       given-names: Jiaming
       orcid: "https://orcid.org/0009-0008-0695-5146"
+    - family-names: Zhai
+      given-names: Fenlou
+      orcid: "https://orcid.org/0009-0006-5800-142X"
     - family-names: Zhuang
       given-names: Deyu
       orcid: "https://orcid.org/0009-0008-1197-5600"
@@ -32,6 +35,3 @@ preferred-citation:
     - family-names: Fan
       given-names: Zesheng
       orcid: "https://orcid.org/0009-0004-0507-097X"
-    - family-names: Zhai
-      given-names: Fenlou
-      orcid: "https://orcid.org/0009-0006-5800-142X"
