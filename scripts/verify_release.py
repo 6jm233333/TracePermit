@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ACTIONS = ("allow", "review", "block")
 EXPECTED_VERSION = "1.0.0"
 EXPECTED_MANUSCRIPT_TITLE = (
-    "TracePermit: LLMs can miss more mandatory reviews despite higher Macro-F1"
+    "TracePermit: Higher classification scores can mask missed reviews of aircraft maintenance work orders"
 )
 EXPECTED_ARTIFACT_TITLE = f"{EXPECTED_MANUSCRIPT_TITLE} (Companion Benchmark)"
 REQUIRED_PUBLIC_FILES = (
