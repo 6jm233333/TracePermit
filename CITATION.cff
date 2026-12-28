@@ -18,7 +18,7 @@ authors:
 repository-code: "https://github.com/6jm233333/TracePermit"
 preferred-citation:
   type: article
-  title: "TracePermit: LLMs can miss more mandatory reviews despite higher Macro-F1"
+  title: "TracePermit: Higher classification scores can mask missed reviews of aircraft maintenance work orders"
   authors:
     - family-names: Liu
       given-names: Jiaming
