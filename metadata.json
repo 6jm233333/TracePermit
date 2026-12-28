@@ -1,11 +1,11 @@
 {
-  "title": "TracePermit: LLMs can miss more mandatory reviews despite higher Macro-F1 (Companion Benchmark)",
+  "title": "TracePermit: Higher classification scores can mask missed reviews of aircraft maintenance work orders (Companion Benchmark)",
   "version": "1.0.0",
   "release_date": "2026-08-20",
   "repository_url": "https://github.com/6jm233333/TracePermit",
   "release_url": "https://github.com/6jm233333/TracePermit/releases/tag/v1.0.0",
   "archive_status": "github_release_published",
-  "companion_manuscript": "TracePermit: LLMs can miss more mandatory reviews despite higher Macro-F1",
+  "companion_manuscript": "TracePermit: Higher classification scores can mask missed reviews of aircraft maintenance work orders",
   "environment_manifest_path": "manifests/environment.json",
   "model_manifest_path": "manifests/model_revisions.json",
   "experiment_cell_manifest_path": "manifests/experiment_cells.json",

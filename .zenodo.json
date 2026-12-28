@@ -1,7 +1,7 @@
 {
-  "title": "TracePermit: LLMs can miss more mandatory reviews despite higher Macro-F1 (Companion Benchmark)",
+  "title": "TracePermit: Higher classification scores can mask missed reviews of aircraft maintenance work orders (Companion Benchmark)",
   "upload_type": "dataset",
-  "description": "TracePermit is a benchmark for evaluating recipient-specific information release decisions in AI-assisted aircraft-engine maintenance. It contains 2,072 de-identified cases, including 600 expert-labelled cases and 1,472 policy-labelled variants. The release provides the benchmark, release policy, controller predictions and evaluation scripts for studying access permissions, specialist review and information disclosure.",
+  "description": "TracePermit is a benchmark for detecting missed specialist reviews of aircraft maintenance work orders after language model updates. It contains 2,072 de-identified cases, including 600 expert-labelled cases and 1,472 policy-labelled variants. The release provides the benchmark, release policy, controller predictions and evaluation scripts for studying access permissions, specialist review and information disclosure.",
   "version": "1.0.0",
   "access_right": "open",
   "license": "cc-by-sa-4.0",

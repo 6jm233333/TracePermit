@@ -1,6 +1,8 @@
 # TracePermit v1.0.0
 
-TracePermit accompanies the manuscript **TracePermit: LLMs can miss more mandatory reviews despite higher Macro-F1**. It compares release recommendations for the same draft and recipient across model updates, focusing on mandatory specialist review in AI-assisted aircraft-engine maintenance. The repository contains the benchmark, reference policy, recorded model outcomes, and scripts for reproducing aggregate results.
+This repository accompanies **TracePermit: Higher classification scores can mask missed reviews of aircraft maintenance work orders**.
+
+TracePermit compares release recommendations for the same draft work order and recipient before and after a language model update. Across nine paired comparisons, mean Macro-F1 rose from 0.623 to 0.873, yet recommendations to release drafts requiring specialist review rose from 30 to 78. Of the 67 new release errors, 54 replaced correct referrals. Regression tests limited to previous errors would miss all 54.
 
 ## Repository contents
 
