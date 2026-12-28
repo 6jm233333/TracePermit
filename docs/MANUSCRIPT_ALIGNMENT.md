@@ -2,7 +2,7 @@
 
 This repository accompanies the manuscript:
 
-**TracePermit: LLMs can miss more mandatory reviews despite higher Macro-F1**
+**TracePermit: Higher classification scores can mask missed reviews of aircraft maintenance work orders**
 
 ## Release information
 
@@ -15,7 +15,7 @@ This repository accompanies the manuscript:
 | Policy-labelled variants | 1,472 |
 | Total cases | 2,072 |
 
-The manuscript studies missed mandatory specialist reviews despite higher Macro-F1 across model updates using the original TracePermit v1.0.0 benchmark.
+The manuscript examines how higher classification scores can mask missed specialist reviews of aircraft maintenance work orders after language model updates, using the original TracePermit v1.0.0 benchmark.
 
 The public release provides the benchmark, policy definitions, controller predictions and evaluation scripts. Additional analyses and delivery replay experiments are documented in the manuscript and its supplementary materials.
 
