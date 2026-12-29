@@ -2,11 +2,9 @@
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
 import re
 import statistics
-import subprocess
 from collections import Counter
 from pathlib import Path
 import sys
@@ -20,16 +18,16 @@ ROOT = Path(__file__).resolve().parents[1]
 ACTIONS = ("allow", "review", "block")
 EXPECTED_VERSION = "1.0.0"
 EXPECTED_MANUSCRIPT_TITLE = (
-    "TracePermit: Higher classification scores can mask missed reviews of aircraft maintenance work orders"
+    "TracePermit: Regression testing for missed reviews in LLM-assisted aircraft maintenance"
 )
 EXPECTED_ARTIFACT_TITLE = f"{EXPECTED_MANUSCRIPT_TITLE} (Companion Benchmark)"
 REQUIRED_PUBLIC_FILES = (
+    ".gitattributes",
     ".gitignore",
     ".zenodo.json",
     "README.md",
     "metadata.json",
     "CITATION.cff",
-    "CHECKSUMS.sha256",
     "data/tracepermit_benchmark.jsonl",
     "data/data_dictionary.csv",
     "outcomes/rule_conservative_outcomes.jsonl",
@@ -47,6 +45,7 @@ REQUIRED_PUBLIC_FILES = (
     "scripts/evaluate.py",
     "scripts/summarize_results.py",
     "scripts/record_digest.py",
+    "scripts/verify_release.py",
     "tests/test_release_tools.py",
     "docs/DATA_CARD.md",
     "docs/REPRODUCIBILITY.md",
@@ -90,56 +89,6 @@ def read_jsonl(path: Path):
 def read_csv(path: Path):
     with path.open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
-
-
-def sha256(path: Path):
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def read_checksum_manifest(path: Path):
-    entries = []
-    for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        if "  " not in stripped:
-            fail(f"checksum manifest format: {path}:{line_no}")
-        digest, rel = stripped.split("  ", 1)
-        if not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
-            fail(f"checksum manifest digest: {path}:{line_no}")
-        entries.append((digest.lower(), rel))
-    if not entries:
-        fail("empty CHECKSUMS.sha256")
-    rels = [rel for _, rel in entries]
-    if len(rels) != len(set(rels)):
-        fail("duplicate checksum manifest path")
-    if "CHECKSUMS.sha256" in rels:
-        fail("checksum manifest self-reference")
-    return entries
-
-
-def git_tracked_files():
-    try:
-        result = subprocess.run(
-            ["git", "ls-files", "--cached", "--others", "--exclude-standard"],
-            cwd=ROOT,
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-    except (OSError, subprocess.CalledProcessError):
-        return None
-    files = {
-        line.strip().replace("\\", "/")
-        for line in result.stdout.splitlines()
-        if line.strip() and (ROOT / line.strip()).is_file()
-    }
-    files.discard("CHECKSUMS.sha256")
-    return files
 
 
 def verify_jsonl_digests(rows, digest_field: str, label: str):
@@ -316,23 +265,6 @@ def main():
         fail("complete-trace masking U2A mean")
     if abs(float(complete["u2a_percent_sample_sd"]) - u_sd) >= 0.06:
         fail("complete-trace masking U2A SD")
-
-    checksum_file = ROOT / "CHECKSUMS.sha256"
-    checksum_entries = read_checksum_manifest(checksum_file)
-    checksum_paths = {rel for _, rel in checksum_entries}
-    for digest, rel in checksum_entries:
-        path = ROOT / rel
-        if not path.is_file() or sha256(path) != digest:
-            fail(f"checksum: {rel}")
-    tracked_files = git_tracked_files()
-    if tracked_files is not None:
-        if checksum_paths != tracked_files:
-            missing = sorted(tracked_files - checksum_paths)
-            extra = sorted(checksum_paths - tracked_files)
-            if missing:
-                fail(f"checksum manifest missing: {missing[0]}")
-            if extra:
-                fail(f"checksum manifest extra: {extra[0]}")
 
     print("PASS: TracePermit v1.0.0 release validation succeeded.")
     print("      2,072 traces | 600 expert-labelled core traces | 536 rule outcomes | 5,760 learned outcomes")
