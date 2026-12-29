@@ -2,7 +2,7 @@
 
 ## Reproducing the released results
 
-The release is self-checking and requires only Python 3.10 or later:
+Run these commands from the repository root with Python 3.10 or later.
 
 ```bash
 python scripts/verify_release.py
@@ -10,7 +10,7 @@ python scripts/summarize_results.py
 python -m unittest discover -s tests -v
 ```
 
-The verifier checks record counts, schema, split membership, core-label totals, group-level development/held-out isolation, held-out stress-family counts, per-record benchmark digests, de-identification guards, outcome-to-benchmark joins, learned-condition completeness, validation-gate consistency, the complete-trace masking cross-check, and repository checksums.
+The verifier checks the benchmark schema, individual records and label counts. It checks for overlap between development and held-out scenario groups and matches predictions to the benchmark. It also checks the counts for each model, seed and training condition, applies the validation thresholds and recomputes the full-trace masking results.
 
 ## Re-aggregate reported outcomes
 
@@ -31,8 +31,6 @@ to add paired stored-group bootstrap intervals for the nine within-seed LoRA/Str
 The reported experiments used Ubuntu 22.04.5, 10 allocated AMD EPYC 7402 CPU cores, 52.9 GiB memory, one NVIDIA GeForce RTX 4090 GPU, Python 3.10.12, PyTorch 2.5.1+cu124, and CUDA 12.4. The recorded software stack also included Transformers 4.53.3, PEFT 0.13.2, bitsandbytes 0.45.5, Accelerate 1.13.0, Datasets 2.21.0, NumPy 2.2.6, pandas 2.3.3, and scikit-learn 1.7.2. The structured environment snapshot is mirrored in `manifests/environment.json`, and the model and experiment identity snapshots are in `manifests/model_revisions.json` and `manifests/experiment_cells.json`.
 
 The released outcomes enable deterministic re-aggregation of the reported metrics. Exact retraining and inference would require the original runtime, model caches, adapters/checkpoints and upstream inputs, which are outside this release.
-
-The repository checksum manifest is `CHECKSUMS.sha256`. It uses SHA-256 over each file's raw bytes and excludes the manifest itself from the listed entries; the benchmark file also carries a per-record `record_sha256` field.
 
 ## Masking and validation summaries
 
