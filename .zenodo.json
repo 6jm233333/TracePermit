@@ -8,22 +8,24 @@
   "language": "eng",
   "creators": [
     {
-      "name": "Liu, Jiaming"
+      "name": "Liu, Jiaming",
+      "orcid": "0009-0008-0695-5146"
     },
     {
-      "name": "Zhai, Fenlou"
+      "name": "Zhai, Fenlou",
+      "orcid": "0009-0006-5800-142X"
     },
     {
-      "name": "Zhuang, Deyu"
+      "name": "Zhuang, Deyu",
+      "orcid": "0009-0008-1197-5600"
     },
     {
-      "name": "Cao, Yulin"
+      "name": "Tang, Jun",
+      "orcid": "0009-0008-7750-6647"
     },
     {
-      "name": "Ding, Cheng"
-    },
-    {
-      "name": "Zhang, Daoqiang"
+      "name": "Fan, Zesheng",
+      "orcid": "0009-0004-0507-097X"
     }
   ],
   "keywords": [
