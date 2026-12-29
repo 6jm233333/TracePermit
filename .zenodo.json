@@ -1,7 +1,7 @@
 {
-  "title": "TracePermit: Higher classification scores can mask missed reviews of aircraft maintenance work orders (Companion Benchmark)",
+  "title": "TracePermit: Regression testing for missed reviews in LLM-assisted aircraft maintenance (Companion Benchmark)",
   "upload_type": "dataset",
-  "description": "TracePermit is a benchmark for detecting missed specialist reviews of aircraft maintenance work orders after language model updates. It contains 2,072 de-identified cases, including 600 expert-labelled cases and 1,472 policy-labelled variants. The release provides the benchmark, release policy, controller predictions and evaluation scripts for studying access permissions, specialist review and information disclosure.",
+  "description": "TracePermit pairs release decisions for aircraft engine maintenance work orders across language model updates. The benchmark contains 600 expert-labelled core cases and 1,472 policy-labelled variants. Recorded predictions, the release policy and evaluation code support comparisons of classification performance, missed specialist reviews and the coverage of regression tests.",
   "version": "1.0.0",
   "access_right": "open",
   "license": "cc-by-sa-4.0",

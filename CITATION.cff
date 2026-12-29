@@ -18,7 +18,7 @@ authors:
 repository-code: "https://github.com/6jm233333/TracePermit"
 preferred-citation:
   type: article
-  title: "TracePermit: Higher classification scores can mask missed reviews of aircraft maintenance work orders"
+  title: "TracePermit: Regression testing for missed reviews in LLM-assisted aircraft maintenance"
   authors:
     - family-names: Liu
       given-names: Jiaming
