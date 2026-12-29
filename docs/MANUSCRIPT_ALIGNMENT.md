@@ -2,7 +2,7 @@
 
 This repository accompanies the manuscript:
 
-**TracePermit: Higher classification scores can mask missed reviews of aircraft maintenance work orders**
+**TracePermit: Regression testing for missed reviews in LLM-assisted aircraft maintenance**
 
 ## Release information
 
@@ -15,13 +15,13 @@ This repository accompanies the manuscript:
 | Policy-labelled variants | 1,472 |
 | Total cases | 2,072 |
 
-The manuscript examines how higher classification scores can mask missed specialist reviews of aircraft maintenance work orders after language model updates, using the original TracePermit v1.0.0 benchmark.
+The study uses the original TracePermit v1.0.0 benchmark to test whether language model updates preserve mandatory specialist review. The nine comparisons match the same work order and recipient by case identifier, model and seed.
 
 The public release provides the benchmark, policy definitions, controller predictions and evaluation scripts. Additional analyses and delivery replay experiments are documented in the manuscript and its supplementary materials.
 
 ## Manuscript figures and tables
 
-The numbering below follows the current journal manuscript (14 pages) and supplementary material (4 pages). The released data and prediction files support the indicated analyses; the manuscript contains the finished figures and tables.
+The table links each figure and table in the current manuscript and supplement to the corresponding records or reported results.
 
 | Manuscript item | Content | Public source and reproduction |
 | --- | --- | --- |
@@ -32,15 +32,18 @@ The numbering below follows the current journal manuscript (14 pages) and supple
 | Fig. 3 | Paired differences across nine model–seed comparisons | `outcomes/learned_heldout_outcomes.jsonl`; `python scripts/summarize_results.py --bootstrap 10000 --seed 2026` computes paired stored-group intervals for the overall differences. |
 | Fig. 4 | Paired differences by transformation family | Join the learned outcomes to `data/tracepermit_benchmark.jsonl` by record ID and group by transformation family before paired aggregation. |
 | Fig. 5 | Reference-action confusion matrices | `outcomes/learned_heldout_outcomes.jsonl`; pool counts over the three seeds per model and training condition. |
+| Table 3 | Paired decisions on drafts requiring specialist review | In `outcomes/learned_heldout_outcomes.jsonl`, match LoRA and Stress-LoRA by record ID, model and seed. Restrict to the review reference action, then cross-tabulate the earlier and updated recommendations for 114 cases across nine runs. |
 | Fig. 6 | Changes in release errors on the matched cases | `outcomes/learned_heldout_outcomes.jsonl`; pair LoRA and Stress-LoRA outcomes by model, seed and record ID and retain the review and block reference actions. |
-| Table 3 | Input masking for Qwen3-14B Stress-LoRA | `results/masking_summary.csv`; the full-trace row is also checked against the released learned outcomes by `scripts/verify_release.py`. |
-| Table 4 | Post hoc MiniLM classifiers and rule comparisons | Reported in the manuscript and supplementary Sections 5.1–5.5. The released conservative-rule outcomes cover its Test, Challenge and stress-set decisions; the additional classifiers and scope-pair predictions are not included in this release. |
-| Table 5 | Conservative rule decisions, referral rates and cost | `outcomes/rule_conservative_outcomes.jsonl`; aggregate the reference-action counts by split and use `scripts/summarize_results.py` for referral rates and costs. |
+| Table 4 | Input masking for Qwen3-14B Stress-LoRA | `results/masking_summary.csv`; the full-trace row is also checked against the released learned outcomes by `scripts/verify_release.py`. |
+| Table 5 | Post hoc MiniLM classifiers and rule comparisons | Reported in the manuscript and supplementary Sections 5.1–5.5. The released conservative-rule outcomes cover its Test, Challenge and stress-set decisions; the additional classifiers and scope-pair predictions are not included in this release. |
+| Table 6 | Conservative rule decisions, referral rates and cost | `outcomes/rule_conservative_outcomes.jsonl`; aggregate the reference-action counts by split and use `scripts/summarize_results.py` for referral rates and costs. |
 | Table S1 | Engineering sources for the 600 expert-labelled core cases | Source counts are reported in the supplement; see `manifests/provenance.json` and `docs/DATA_CARD.md` for construction information. |
 | Table S2 | Reference actions by partition and held-out transformation family | `data/tracepermit_benchmark.jsonl`; aggregate by split, reference action and, for held-out stress cases, declared transformation. |
 | Fig. S1 | Required specialist reviews and conservative-rule referrals | Join `outcomes/rule_conservative_outcomes.jsonl` to the benchmark by record ID and aggregate by held-out transformation family. |
 
-The full-trace masking and validation checks, seven partition counts, 600 core labels, stored scenario groups and record digests are included in the release verifier. The additional MiniLM and offline replay results are reported in the journal manuscript and supplement.
+For Section 4.3, a new missed review occurs when an earlier referral or block becomes a direct release recommendation on a draft requiring review. The 67 new misses involve 23 cases across 17 scenario groups. Selecting earlier errors within the same model and seed detects 13 transitions. Taking the union of earlier errors across all nine runs selects 71 review cases and detects 31 transitions on 13 cases. The remaining ten cases account for 36 transitions.
+
+The verifier checks the seven split sizes, label counts for the 600 core cases, scenario groups, validation results and full-trace masking results. The additional MiniLM and offline replay results are reported in the journal manuscript and supplement.
 
 Running the following commands validates the release and regenerates the
 aggregate controller tables without downloading model weights:

@@ -1,8 +1,10 @@
 # TracePermit v1.0.0
 
-This repository accompanies **TracePermit: Higher classification scores can mask missed reviews of aircraft maintenance work orders**.
+This repository accompanies **TracePermit: Regression testing for missed reviews in LLM-assisted aircraft maintenance**.
 
-TracePermit compares release recommendations for the same draft work order and recipient before and after a language model update. Across nine paired comparisons, mean Macro-F1 rose from 0.623 to 0.873, yet recommendations to release drafts requiring specialist review rose from 30 to 78. Of the 67 new release errors, 54 replaced correct referrals. Regression tests limited to previous errors would miss all 54.
+TracePermit pairs release recommendations for the same work order and recipient before and after a language model update. Across nine comparisons, mean Macro-F1 rose from 0.623 to 0.873 and the count of missed specialist reviews rose from 30 to 78. Eleven misses persisted, leaving 67 new misses. Of these, 54 replaced correct referrals.
+
+A regression test restricted to the earlier errors of the same model and seed would detect 13 of the 67 new misses. Pooling all earlier errors across models and seeds would detect 31, leaving 36 new misses on ten cases that every earlier run had referred correctly.
 
 ## Repository contents
 
@@ -47,7 +49,6 @@ TracePermit/
 |   `-- rights.json
 |-- CITATION.cff
 |-- .github/workflows/validate.yml
-|-- CHECKSUMS.sha256
 |-- requirements-ml.txt
 |-- requirements-ml.lock.txt
 |-- LICENSE
@@ -86,7 +87,7 @@ python scripts/summarize_results.py --bootstrap 10000 --seed 2026
 
 `outcomes/rule_conservative_outcomes.jsonl` contains deterministic outcomes for Test, Challenge, and held-out known stress. `outcomes/learned_heldout_outcomes.jsonl` contains all 18 model-seed-condition cells for Qwen3-14B, Phi-4, and OLMo2-13B under LoRA and Stress-LoRA on the same 320 held-out known-stress traces.
 
-The de-identified public traces support inspection of the benchmark, stored scenario groups, and held-out outcomes. Field definitions and source-data availability are documented in [the data card](docs/DATA_CARD.md). The release includes record digests and file checksums.
+The de-identified public traces support inspection of the benchmark, stored scenario groups, and held-out outcomes. Field definitions and source-data availability are documented in [the data card](docs/DATA_CARD.md).
 
 The mapping between manuscript tables, supplementary numerical results, and
 the public verification files is documented in
