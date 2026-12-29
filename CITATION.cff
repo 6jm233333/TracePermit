@@ -6,15 +6,18 @@ authors:
   - family-names: Liu
     given-names: Jiaming
     orcid: "https://orcid.org/0009-0008-0695-5146"
-  - family-names: Zhuang
-    given-names: Deyu
-    orcid: "https://orcid.org/0009-0008-1197-5600"
   - family-names: Zhai
     given-names: Fenlou
     orcid: "https://orcid.org/0009-0006-5800-142X"
+  - family-names: Zhuang
+    given-names: Deyu
+    orcid: "https://orcid.org/0009-0008-1197-5600"
   - family-names: Tang
     given-names: Jun
     orcid: "https://orcid.org/0009-0008-7750-6647"
+  - family-names: Fan
+    given-names: Zesheng
+    orcid: "https://orcid.org/0009-0004-0507-097X"
 repository-code: "https://github.com/6jm233333/TracePermit"
 preferred-citation:
   type: article
